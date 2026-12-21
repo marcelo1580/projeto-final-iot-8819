@@ -6,5 +6,4 @@ def test_health_endpoint():
     assert resp.status_code == 200
     data = resp.get_json()
     assert data["status"] == "ok"
-    # Falha proposital para evidenciar a barreira de CI (corrigir para aluno-8819 no Passo 3)
-    assert data["aluno_id"] == "aluno-0000"
+    assert data["aluno_id"] == "aluno-8819"
