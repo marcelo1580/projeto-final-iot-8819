@@ -1,5 +1,5 @@
-venv/
 __pycache__/
 *.pyc
 .env
 *.log
+estado_iot_8819.json

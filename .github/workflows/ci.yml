@@ -1,9 +1,13 @@
-name: CI-Nuvem-aluno-8819
+name: CI - aluno-8819
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
-  validar-api:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,6 +15,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Instalar dependencias
-        run: pip install flask pytest
-      - name: Executar testes
-        run: pytest -v
+        run: pip install -r requirements.txt pytest
+      - name: Compilar modulos
+        run: python3 -m py_compile app.py simulador_iot.py pipeline_iot.py
+      - name: Rodar testes
+        run: pytest -q

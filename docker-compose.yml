@@ -1,0 +1,13 @@
+services:
+  api-8819:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: minha-app-cloud:8819-v2
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - RESUMO_IOT_PATH=/app/resumo_iot_8819.json
+      - DLQ_IOT_PATH=/app/dlq_8819.jsonl
+    restart: unless-stopped

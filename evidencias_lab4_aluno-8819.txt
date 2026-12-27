@@ -1,0 +1,32 @@
+=== LAB 4 - PIPELINE IOT (aluno-8819 | sensor-8819) ===
+PROJETO_GCP: case-99-d1677
+BILLING_ACCOUNT: 01480F-C270F0-EE94B8 (OPEN: False)
+STATUS_CLOUD_RUN: bloqueado_billing (UREQ_PROJECT_BILLING_NOT_FOUND)
+DATA_HORA_UTC: 2026-12-27 22:21:40 UTC
+
+--- LOGS DE INGESTAO E PROCESSAMENTO ---
+[INGESTAO] seq=1 payload={"event_id": "7cfce9b8-04ed-4053-aab7-70b7caed925f", "device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739686+00:00", "temperatura_c": 36.85, "umidade_pct": 35.5}
+[PROCESSADO] ACK event_id=7cfce9b8-04ed-4053-aab7-70b7caed925f temp=36.85 total=1
+[INGESTAO] seq=2 payload={"event_id": "a68bacad-37f8-4bb2-bc72-c265db1e7167", "device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739749+00:00", "temperatura_c": 26.4, "umidade_pct": 76.5}
+[PROCESSADO] ACK event_id=a68bacad-37f8-4bb2-bc72-c265db1e7167 temp=26.4 total=2
+[INGESTAO] seq=3 payload={"event_id": "1c2abfd5-857c-4d3c-90a8-e2561e73045c", "device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739766+00:00", "temperatura_c": 33.99, "umidade_pct": 30.8}
+[PROCESSADO] ACK event_id=1c2abfd5-857c-4d3c-90a8-e2561e73045c temp=33.99 total=3
+[INGESTAO] seq=4 payload={"event_id": "7cfce9b8-04ed-4053-aab7-70b7caed925f", "device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739686+00:00", "temperatura_c": 36.85, "umidade_pct": 35.5}
+[IDEMPOTENCIA] duplicado_ignorado event_id=7cfce9b8-04ed-4053-aab7-70b7caed925f (contagem_inalterada=3)
+[INGESTAO] seq=5 payload={"device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739773+00:00", "temperatura_c": "INVALIDO_NAN", "umidade_pct": null}
+[DLQ] isolado event_id=None motivo=event_id_ausente
+[RESUMO] {"aluno_id": "aluno-8819", "device_id": "sensor-8819", "total_validos_processados": 3, "duplicatas_ignoradas": 1, "invalidos_dlq": 1, "alertas_temperatura_alta": 0, "ultima_temperatura_c": 33.99}
+
+--- DLQ (dlq_8819.jsonl) ---
+{"motivo": "event_id_ausente", "evento": {"device_id": "sensor-8819", "timestamp": "2026-12-27T22:21:40.739773+00:00", "temperatura_c": "INVALIDO_NAN", "umidade_pct": null}}
+
+--- RESUMO LOCAL (resumo_iot_8819.json) ---
+{
+  "aluno_id": "aluno-8819",
+  "device_id": "sensor-8819",
+  "total_validos_processados": 3,
+  "duplicatas_ignoradas": 1,
+  "invalidos_dlq": 1,
+  "alertas_temperatura_alta": 0,
+  "ultima_temperatura_c": 33.99
+}

@@ -1,0 +1,9 @@
+{
+  "aluno_id": "aluno-8819",
+  "device_id": "sensor-8819",
+  "total_validos_processados": 3,
+  "duplicatas_ignoradas": 1,
+  "invalidos_dlq": 1,
+  "alertas_temperatura_alta": 1,
+  "ultima_temperatura_c": 35.53
+}
